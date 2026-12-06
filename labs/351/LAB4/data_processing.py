@@ -1,9 +1,13 @@
 def get_average_grade(grade_tuple):
     total = 0
-    for grade in grade_tuple:
-        total += grade
-    average = total / len(grade_tuple)
-    return average
+    try:
+        for grade in grade_tuple:
+            total += grade
+        average = total / len(grade_tuple)
+        return average
+    except ZeroDivisionError:
+        return 0
+    
 
 course_grades={"Math": (85, 90, 78), "Science": (92, 88, 95), "History": (80, 85, 82)}
 
