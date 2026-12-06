@@ -20,3 +20,7 @@ print(students)
 #updated grade
 students["Bob"] = 82
 print(students)
+
+#loop for print students and grades
+for students, grade in students.items():
+    print(f"{students}: {grade}")
