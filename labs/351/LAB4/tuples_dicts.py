@@ -16,3 +16,7 @@ students= {
 }
 students["Alice"] = 95
 print(students)
+
+#updated grade
+students["Bob"] = 82
+print(students)
