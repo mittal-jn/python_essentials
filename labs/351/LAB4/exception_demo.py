@@ -13,6 +13,7 @@ except ValueError as e:
 finally:
     print("Division operation completed")
 
+#catching generic exception
 try:
     int("not a number")
 except Exception as e:
