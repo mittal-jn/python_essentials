@@ -7,6 +7,13 @@ def add_contact(contacts):
     if name == "":
         print("Name cannot be empty.")
         return
+    if name in contacts:
+        print(f"Contact '{name}' already exists.")
+        return
+    for existing_name in contacts:
+        if existing_name.lower() == name.lower():
+            print(f"Contact '{name}' already exists (case-insensitive match).")
+            return
     phone = input("Enter contact phone number: ").strip()
     if phone == "":
         print("Phone number cannot be empty.")
