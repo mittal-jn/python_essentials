@@ -1,5 +1,19 @@
 contacts={}
 
+#Add function
+def add_contact(contacts):
+    name = input("Enter contact name: ").strip()
+    #print(repr(name))
+    if name == "":
+        print("Name cannot be empty.")
+        return
+    phone = input("Enter contact phone number: ").strip()
+    if phone == "":
+        print("Phone number cannot be empty.")
+        return
+    contacts[name] = phone
+    print(contacts)
+
 while True:
     print("Contact Book Menu:")
     print("1. Add New Contact")
@@ -11,7 +25,7 @@ while True:
 # Read Choice from User
     choice = input("Enter your choice (1-5): ")
     if choice == '1':
-        print("Add Selected")
+        add_contact(contacts)
     elif choice == '2':
         print("View Selected")
     elif choice == '3':
