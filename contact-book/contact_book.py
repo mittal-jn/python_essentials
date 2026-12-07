@@ -1,5 +1,8 @@
 contacts={}
 
+def is_valid(phone):
+    # Check if the phone number is valid (only digits and length 10)
+    return phone.isdigit() and len(phone) == 10
 #Add function
 def add_contact(contacts):
     name = input("Enter contact name: ").strip()
@@ -17,6 +20,9 @@ def add_contact(contacts):
     phone = input("Enter contact phone number: ").strip()
     if phone == "":
         print("Phone number cannot be empty.")
+        return
+    if not is_valid(phone):
+        print("Invalid phone number. Please enter a 10-digit number.")
         return
     contacts[name] = phone
     print(contacts)
