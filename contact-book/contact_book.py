@@ -37,6 +37,20 @@ def view_contacts(contacts):
     for name, phone in sorted(contacts.items(), key=lambda item: item[0].lower()):
         print(f"Name: {name}, Phone: {phone}")
 
+# Search Contacts
+def search_contact(contacts):
+    search_name = input("Enter contact name to search: ").strip()
+    if search_name == "":
+        print("Search name cannot be empty.")
+        return
+    found_contacts = {name: phone for name, phone in contacts.items() if search_name.lower() in name.lower()}
+    if not found_contacts:
+        print(f"No contacts found matching '{search_name}'.")
+        return
+    print("Search Results:")
+    for name, phone in sorted(found_contacts.items(), key=lambda item: item[0].lower()):
+        print(f"Name: {name}, Phone: {phone}")
+        
 while True:
     print("Contact Book Menu:")
     print("1. Add New Contact")
@@ -52,7 +66,7 @@ while True:
     elif choice == '2':
         view_contacts(contacts)
     elif choice == '3':
-        print("Search Selected")
+        search_contact(contacts)
     elif choice == '4':
         print("Delete Selected")
     elif choice == '5':
