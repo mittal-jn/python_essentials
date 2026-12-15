@@ -50,6 +50,19 @@ def search_contact(contacts):
     print("Search Results:")
     for name, phone in sorted(found_contacts.items(), key=lambda item: item[0].lower()):
         print(f"Name: {name}, Phone: {phone}")
+
+#Delete contacts
+def delete_contact(contacts):
+    delete_name = input("Enter contact name to delete: ").strip()
+    if delete_name == "":
+        print("Delete name cannot be empty.")
+        return
+    for name in list(contacts.keys()):
+        if name.lower() == delete_name.lower():
+            del contacts[name]
+            print(f"Contact '{name}' deleted.")
+            return
+    print(f"No contact found with the name '{delete_name}'.")
         
 while True:
     print("Contact Book Menu:")
@@ -68,7 +81,7 @@ while True:
     elif choice == '3':
         search_contact(contacts)
     elif choice == '4':
-        print("Delete Selected")
+        delete_contact(contacts)
     elif choice == '5':
         print("Goodbye!")
         break
