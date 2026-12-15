@@ -25,7 +25,17 @@ def add_contact(contacts):
         print("Invalid phone number. Please enter a 10-digit number.")
         return
     contacts[name] = phone
-    print(contacts)
+    #print(contacts)
+
+    #View contacts
+def view_contacts(contacts):
+    if not contacts:
+        print("No contacts found.")
+        return
+    print("Contacts:")
+    #Sorted contacts by name
+    for name, phone in sorted(contacts.items(), key=lambda item: item[0].lower()):
+        print(f"Name: {name}, Phone: {phone}")
 
 while True:
     print("Contact Book Menu:")
@@ -40,7 +50,7 @@ while True:
     if choice == '1':
         add_contact(contacts)
     elif choice == '2':
-        print("View Selected")
+        view_contacts(contacts)
     elif choice == '3':
         print("Search Selected")
     elif choice == '4':
