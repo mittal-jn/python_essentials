@@ -72,18 +72,23 @@ while True:
     print("4. Delete Contact")
     print("5. Exit")
 
-# Read Choice from User
-    choice = input("Enter your choice (1-5): ")
-    if choice == '1':
+    # Read Choice from User
+    try:
+        choice = int(input("Enter your choice (1-5): "))
+    except ValueError:
+        print("Invalid input. Please enter a number.")
+        continue
+    if choice < 1 or choice > 5:
+        print("Invalid choice. Please enter a number between 1 and 5.")
+        continue
+    if choice == 1:
         add_contact(contacts)
-    elif choice == '2':
+    elif choice == 2:
         view_contacts(contacts)
-    elif choice == '3':
+    elif choice == 3:
         search_contact(contacts)
-    elif choice == '4':
+    elif choice == 4:
         delete_contact(contacts)
-    elif choice == '5':
+    elif choice == 5:
         print("Goodbye!")
         break
-    else:
-        print("Invalid choice")
