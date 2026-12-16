@@ -1,0 +1,7 @@
+
+Enter a sentence: python worked very well
+Uppercase: PYTHON WORKED VERY WELL
+Reverse Order: llew yrev dekrow nohtyp
+Number of vowels: 5
+Modified Sentence: python-worked-very-well
+
