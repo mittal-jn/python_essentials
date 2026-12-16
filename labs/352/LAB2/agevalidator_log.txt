@@ -1,0 +1,11 @@
+Enter your age: 34
+Age is accepted: 34
+PS C:\Projects\python_essentials\labs\352\LAB2> python .\age_validator.py
+Enter your age: we
+Error: invalid literal for int() with base 10: 'we'
+PS C:\Projects\python_essentials\labs\352\LAB2> python .\age_validator.py
+Enter your age: 123 
+Error: Age cannot be greater than 120
+PS C:\Projects\python_essentials\labs\352\LAB2> python .\age_validator.py
+Enter your age: -23
+Error: Age cannot be negative
