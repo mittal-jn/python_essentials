@@ -20,6 +20,7 @@ for char in sentence:
 
 print("Number of vowels:", count)
 
-
-
+#Replace space with (-)
+modified_sentence = sentence.replace(" ", "-")
+print("Modified Sentence:", modified_sentence)
 
