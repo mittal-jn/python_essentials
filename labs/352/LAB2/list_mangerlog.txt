@@ -1,0 +1,76 @@
+Menu:
+1. Add a number
+2. Remove a number
+3. Display the list
+4. Quit
+Enter your choice (1-4): 1
+Enter an integer to add: 23
+23 added to the list.
+Menu:
+1. Add a number
+2. Remove a number
+3. Display the list
+4. Quit
+Enter your choice (1-4): 1
+Enter an integer to add: 34
+34 added to the list.
+Menu:
+1. Add a number
+2. Remove a number
+3. Display the list
+4. Quit
+Enter your choice (1-4): 1
+Enter an integer to add: 56
+56 added to the list.
+Menu:
+1. Add a number
+2. Remove a number
+3. Display the list
+4. Quit
+Enter your choice (1-4): 1
+Enter an integer to add: 78
+78 added to the list.
+Menu:
+1. Add a number
+2. Remove a number
+3. Display the list
+4. Quit
+Enter your choice (1-4): 3
+Current list of numbers: [23, 34, 56, 78]
+Menu:
+1. Add a number
+2. Remove a number
+3. Display the list
+4. Quit
+Enter your choice (1-4): 2
+Enter the index of the number to remove: 2
+56 removed from the list.
+Menu:
+1. Add a number
+2. Remove a number
+3. Display the list
+4. Quit
+Enter your choice (1-4): 3
+Current list of numbers: [23, 34, 78]
+Menu:
+1. Add a number
+2. Remove a number
+3. Display the list
+4. Quit
+Enter your choice (1-4): sdf
+Invalid choice. Please enter a number between 1 and 4.
+Menu:
+1. Add a number
+2. Remove a number
+3. Display the list
+4. Quit
+Enter your choice (1-4): 1
+Enter an integer to add: dfdsf
+Invalid input. Please enter an integer.
+Menu:
+1. Add a number
+2. Remove a number
+3. Display the list
+4. Quit
+Enter your choice (1-4): 4
+Exiting the program.
