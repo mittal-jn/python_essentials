@@ -29,3 +29,14 @@ def complete_task(task_list, index):
     except IndexError:
         print("Error: there is no task with that number.")
         return False
+
+#Delete task function
+def delete_task(task_list, index):
+    """Delete a task from the list."""
+    try:
+        removed_task = task_list.pop(index)
+        print(f"Deleted: {removed_task}")
+        return True
+    except IndexError:
+        print("Error: there is no task with that number.")
+        return False
