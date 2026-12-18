@@ -1,5 +1,7 @@
 import todolist
 
+FILENAME = "tasks.csv"  # the file where tasks are stored
+
 def ask_for_number(prompt):
     """Ask the user for a number, and return it as an integer."""
     text = input(prompt)
@@ -13,10 +15,10 @@ def show_menu():
         """Display the menu options."""
         print("\n--- To-Do List Menu ---")
         print("(A). Add a task")
-        print("(B). Complete a task")
-        print("(C). Delete a task")
-        print("(D). List tasks")
-        print("(E). Exit")
+        print("(C). Complete a task")
+        print("(D). Delete a task")
+        print("(L). List tasks")
+        print("(Q). Quit")
 
 #Main function
 def main():
@@ -31,22 +33,28 @@ def main():
             due_date = input("Enter the due date (YYYY-MM-DD) or leave blank: ")
             todolist.add_task(task_list, title, due_date)
 
-        elif choice == "B":
+        elif choice == "C":
             index = ask_for_number("Enter the task number to complete: ")
             if index is not None:
                 todolist.complete_task(task_list, index)
 
-        elif choice == "C":
+        elif choice == "D":
             index = ask_for_number("Enter the task number to delete: ")
             if index is not None:
                 todolist.delete_task(task_list, index)
 
-        elif choice == "D":
+        elif choice == "L":
             todolist.list_tasks(task_list)
 
-        elif choice == "E":
+        elif choice == "Q":
+            save = input("Save tasks before quitting? (Y/N): ").strip().upper()
+            if save == "Y":
+                todolist.save_tasks(task_list, FILENAME)
             print("Exiting the to-do list application.")
             break
 
         else:
-            print("Invalid option. Please choose a letter between A and E.")
+            print("Invalid option. Please choose a letter between A and Q.")
+
+if __name__ == "__main__":
+    main()
