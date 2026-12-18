@@ -1,0 +1,17 @@
+Account Number: 12345, Owner: Alice, Balance: $1000
+Deposited $500.0. New balance: $1500.0.
+Withdrew $200.0. New balance: $1300.0.
+Account Number: 12345, Owner: Alice, Balance: $1300.0
+PS C:\Projects\python_essentials\labs\352\LAB3> python bank.py
+Account Number: 12345, Owner: Alice, Balance: $1000
+Deposited $500.0. New balance: $1500.0.
+Traceback (most recent call last):
+  File "C:\Projects\python_essentials\labs\352\LAB3\bank.py", line 39, in <module>
+    main()
+    ~~~~^^
+  File "C:\Projects\python_essentials\labs\352\LAB3\bank.py", line 34, in main
+    account.withdraw(2000)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Projects\python_essentials\labs\352\LAB3\bank.py", line 22, in withdraw
+    raise ValueError("Insufficient funds for withdrawal.")
+ValueError: Insufficient funds for withdrawal.
