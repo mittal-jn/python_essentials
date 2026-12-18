@@ -12,7 +12,10 @@ class Task:
         self.completed = completed    # True = done, False = not done yet
 
     def __str__(self):
-        """Return a string representation of this task."""
-        status = "✓" if self.completed else "✗"
-        due_str = self.due_date.strftime("%Y-%m-%d") if self.due_date else "No due date"
-        return f"[{status}] {self.title} (Due: {due_str})"
+        # Pick the checkbox: [X] when done, [-] when not done
+        status = "[X]" if self.completed else "[-]"
+
+        # Only mention the due date if there is one
+        if self.due_date:
+            return f"{status} {self.title} (due {self.due_date})"
+        return f"{status} {self.title}"
