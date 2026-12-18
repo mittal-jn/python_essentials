@@ -9,11 +9,44 @@ def ask_for_number(prompt):
             print("Please enter a valid number.")
             return None
 
-    def show_menu():
+def show_menu():
         """Display the menu options."""
         print("\n--- To-Do List Menu ---")
-        print("1. Add a task")
-        print("2. Complete a task")
-        print("3. Delete a task")
-        print("4. List tasks")
-        print("5. Exit")
+        print("(A). Add a task")
+        print("(B). Complete a task")
+        print("(C). Delete a task")
+        print("(D). List tasks")
+        print("(E). Exit")
+
+#Main function
+def main():
+    task_list = []  # Start with an empty list of tasks
+
+    while True:
+        show_menu()
+        choice = input("Choose an option (A-E): ")
+
+        if choice == "A":
+            title = input("Enter the task title: ")
+            due_date = input("Enter the due date (YYYY-MM-DD) or leave blank: ")
+            todolist.add_task(task_list, title, due_date)
+
+        elif choice == "B":
+            index = ask_for_number("Enter the task number to complete: ")
+            if index is not None:
+                todolist.complete_task(task_list, index)
+
+        elif choice == "C":
+            index = ask_for_number("Enter the task number to delete: ")
+            if index is not None:
+                todolist.delete_task(task_list, index)
+
+        elif choice == "D":
+            todolist.list_tasks(task_list)
+
+        elif choice == "E":
+            print("Exiting the to-do list application.")
+            break
+
+        else:
+            print("Invalid option. Please choose a letter between A and E.")
