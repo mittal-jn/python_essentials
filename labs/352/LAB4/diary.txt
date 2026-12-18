@@ -1,0 +1,17 @@
+2026-12-18 13:01:25 - Hello From Mittal
+
+
+---------------------output log-----------------
+Enter your diary entry: Hello From Mittal
+
+Diary entries:
+2026-12-18 13:01:25 - Hello From Mittal
+
+Enter your diary entry: Hello From Mittal
+
+Diary entries:
+2026-12-18 13:01:25 - Hello From Mittal
+2026-12-18 13:02:56 - Welcome to My diary
+
+
+2026-12-18 13:02:56 - Welcome to My diary
