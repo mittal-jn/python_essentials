@@ -1,4 +1,6 @@
 import datetime  # gives us the date type so we can store real dates
+import csv  
+import os  # lets us check if the file exists before we try to read it
 from task import Task  # import the Task class from task.py
 
 #Add task function
@@ -64,3 +66,51 @@ def list_tasks(task_list):
 
         if overdue:
             line += " [OVERDUE]"
+#Save task and loading functions
+def save_tasks(task_list, filename="tasks.csv"):
+    """Write all tasks to a CSV file. Each row = title,due_date,completed"""
+    try:
+        # "w" = write mode (replaces the old file). newline="" avoids blank
+        # lines on Windows. The "with" block closes the file for us.
+        with open(filename, "w", newline="", encoding="utf-8") as f:
+            writer = csv.writer(f)
+            for task in task_list:
+                # Save no date as an empty string
+                due = task.due_date.isoformat() if task.due_date else ""
+                writer.writerow([task.title, due, task.completed])
+        print(f"Saved {len(task_list)} task(s) to {filename}.")
+        return True
+    except OSError as error:   # OSError covers most file problems
+        print(f"Error: could not save file ({error}).")
+        return False
+
+
+def load_tasks(filename="tasks.csv"):
+    """Read tasks from a CSV file and return them as a list of Task objects.
+    If the file doesn't exist yet, return an empty list."""
+    task_list = []
+
+    # os.path.exists checks the file is there before we try to open it
+    if not os.path.exists(filename):
+        return task_list
+
+    try:
+        with open(filename, "r", newline="", encoding="utf-8") as f:
+            reader = csv.reader(f)
+            for row in reader:
+                if len(row) != 3:
+                    continue  # skip any broken line
+                title, due_text, completed_text = row
+
+                # Turn the saved text back into real Python values
+                due = (datetime.date.fromisoformat(due_text)
+                       if due_text else None)
+                completed = (completed_text == "True")
+
+                task_list.append(Task(title, due, completed))
+        print(f"Loaded {len(task_list)} task(s) from {filename}.")
+    except (OSError, ValueError) as error:
+        print(f"Error: could not read file ({error}). Starting with an empty list.")
+        return []
+
+    return task_list
