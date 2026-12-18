@@ -22,7 +22,7 @@ def show_menu():
 
 #Main function
 def main():
-    task_list = []  # Start with an empty list of tasks
+    task_list = todolist.load_tasks(FILENAME)  # Load tasks saved from earlier runs
 
     while True:
         show_menu()
