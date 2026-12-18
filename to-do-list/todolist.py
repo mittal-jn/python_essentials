@@ -40,3 +40,27 @@ def delete_task(task_list, index):
     except IndexError:
         print("Error: there is no task with that number.")
         return False
+
+#List task function
+def list_tasks(task_list):
+    """List all tasks with their status and due dates."""
+    if not task_list:
+        print("Your to-do list is empty.")
+        return
+
+    today = datetime.date.today()
+    print("\n--- Your Tasks ---")
+
+    # enumerate gives us (position, item). start=1 so humans see 1, 2, 3...
+    for number, task in enumerate(task_list, start=1):
+        line = f"{number}. {task}"
+
+        # Overdue = has a due date, that date is before today, and not done
+        overdue = (
+            task.due_date is not None
+            and task.due_date < today
+            and not task.completed
+        )
+
+        if overdue:
+            line += " [OVERDUE]"
