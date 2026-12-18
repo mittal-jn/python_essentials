@@ -1,0 +1,92 @@
+Loaded 1 task(s) from tasks.csv.
+
+--- To-Do List Menu ---
+(A). Add a task
+(C). Complete a task
+(D). Delete a task
+(L). List tasks
+(Q). Quit
+Choose an option (A-E): A
+Enter the task title: Fourth task
+Enter the due date (YYYY-MM-DD) or leave blank: 2026-12-23
+Added: [-] Fourth task (due 2026-12-23)
+
+--- To-Do List Menu ---
+(A). Add a task
+(C). Complete a task
+(D). Delete a task
+(L). List tasks
+(Q). Quit
+Choose an option (A-E): A
+Enter the task title: fifth task
+Enter the due date (YYYY-MM-DD) or leave blank: 2026-12-30
+Added: [-] fifth task (due 2026-12-30)
+
+--- To-Do List Menu ---
+(A). Add a task
+(C). Complete a task
+(D). Delete a task
+(L). List tasks
+(Q). Quit
+Choose an option (A-E): L
+
+--- Your Tasks ---
+1. [X] third task (due 2026-12-26)
+2. [-] Fourth task (due 2026-12-23)
+3. [-] fifth task (due 2026-12-30)
+
+--- To-Do List Menu ---
+(A). Add a task
+(C). Complete a task
+(D). Delete a task
+(L). List tasks
+(Q). Quit
+Choose an option (A-E): C
+Enter the task number to complete: 2
+Completed: [X] Fourth task (due 2026-12-23)
+
+--- To-Do List Menu ---
+(A). Add a task
+(C). Complete a task
+(D). Delete a task
+(L). List tasks
+(Q). Quit
+Choose an option (A-E): L
+
+--- Your Tasks ---
+1. [X] third task (due 2026-12-26)
+2. [X] Fourth task (due 2026-12-23)
+3. [-] fifth task (due 2026-12-30)
+
+--- To-Do List Menu ---
+(A). Add a task
+(C). Complete a task
+(D). Delete a task
+(L). List tasks
+(Q). Quit
+Choose an option (A-E): D
+Enter the task number to delete: 1
+Deleted: [X] third task (due 2026-12-26)
+
+--- To-Do List Menu ---
+(A). Add a task
+(C). Complete a task
+(D). Delete a task
+(L). List tasks
+(Q). Quit
+Choose an option (A-E): L
+
+--- Your Tasks ---
+1. [X] Fourth task (due 2026-12-23)
+2. [-] fifth task (due 2026-12-30)
+
+--- To-Do List Menu ---
+(A). Add a task
+(C). Complete a task
+(D). Delete a task
+(L). List tasks
+(Q). Quit
+Choose an option (A-E): Q
+Save tasks before quitting? (Y/N): Y
+Saved 2 task(s) to tasks.csv.
+Exiting the to-do list application.
