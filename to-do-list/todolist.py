@@ -52,7 +52,6 @@ def list_tasks(task_list):
 
     today = datetime.date.today()
     print("\n--- Your Tasks ---")
-
     # enumerate gives us (position, item). start=1 so humans see 1, 2, 3...
     for number, task in enumerate(task_list, start=1):
         line = f"{number}. {task}"
@@ -66,6 +65,9 @@ def list_tasks(task_list):
 
         if overdue:
             line += " [OVERDUE]"
+        print(line)
+
+
 #Save task and loading functions
 def save_tasks(task_list, filename="tasks.csv"):
     """Write all tasks to a CSV file. Each row = title,due_date,completed"""
