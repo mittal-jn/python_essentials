@@ -15,3 +15,17 @@ Traceback (most recent call last):
   File "C:\Projects\python_essentials\labs\352\LAB3\bank.py", line 22, in withdraw
     raise ValueError("Insufficient funds for withdrawal.")
 ValueError: Insufficient funds for withdrawal.
+
+------------------------------after insufficiend fund exception---------------------------
+Account Number: 12345, Owner: Alice, Balance: $1000
+Deposited $500.0. New balance: $1500.0.
+Traceback (most recent call last):
+  File "C:\Projects\python_essentials\labs\352\LAB3\bank.py", line 43, in <module>
+    main()
+    ~~~~^^
+  File "C:\Projects\python_essentials\labs\352\LAB3\bank.py", line 38, in main
+    account.withdraw(2000)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Projects\python_essentials\labs\352\LAB3\bank.py", line 26, in withdraw
+    raise InsufficientFundsError(f"Insufficient funds: Cannot withdraw ${amount} from account {self.account_number}.")
+InsufficientFundsError: Insufficient funds: Cannot withdraw $2000.0 from account 12345.
